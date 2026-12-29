@@ -1,45 +1,155 @@
+
+{% load static %}
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Profile</title>
+    <title>HRMS | My Profile</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
 <body>
-{% if employee.profile_photo %}
-    <img
-        src="{{ employee.profile_photo.url }}"
-        alt="Profile Photo"
-        width="150"
-        height="150"
-    >
-{% else %}
-    <p>No profile photo uploaded.</p>
-{% endif %}
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">H</div>
+            <div>
+                <h2>HRMS</h2>
+                <small>Employee Portal</small>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="/dashboard/">▦ Dashboard</a>
+            <a href="{% url 'profile' %}" class="active">👤 My Profile</a>
+            <a href="/leaves/apply/">📝 Apply Leave</a>
+            <a href="/leaves/history/">📋 Leave History</a>
+            <a href="{% url 'logout' %}">↪ Logout</a>
+        </nav>
+
+    </aside>
 
 
-    <h1>My Employee Profile</h1>
+    <!-- Main Content -->
+    <main class="main-content">
 
-    <p><strong>Username:</strong> {{ employee.user.username }}</p>
+        <header class="topbar">
+            <div>
+                <h1>My Profile</h1>
+                <p>View and manage your employee information.</p>
+            </div>
 
-    <p><strong>First Name:</strong> {{ employee.user.first_name }}</p>
+            <div class="profile-label">
+                <div class="profile-icon">E</div>
+                <span>Employee Portal</span>
+            </div>
+        </header>
 
-    <p><strong>Last Name:</strong> {{ employee.user.last_name }}</p>
 
-    <p><strong>Email:</strong> {{ employee.user.email }}</p>
+        <!-- Profile Card -->
+        <section class="profile-card">
 
-    <p><strong>Department:</strong> {{ employee.department }}</p>
+            <div class="profile-header">
 
-    <p><strong>Phone:</strong> {{ employee.phone }}</p>
+                {% if employee.profile_photo %}
+                    <img
+                        src="{{ employee.profile_photo.url }}"
+                        alt="Profile Photo"
+                        class="employee-photo"
+                    >
+                {% else %}
+                    <div class="employee-avatar">E</div>
+                {% endif %}
 
-    <p><strong>Active:</strong> {{ employee.is_active }}</p>
+                <div class="profile-heading">
+                    <h2>
+                        {{ employee.user.first_name }}
+                        {{ employee.user.last_name }}
+                    </h2>
 
-    <br>
+                    <p>{{ employee.department }} Department</p>
 
-    <a href="{% url 'logout' %}">Logout</a>
+                    {% if employee.is_active %}
+                        <span class="status-active">Active Employee</span>
+                    {% else %}
+                        <span class="status-inactive">Inactive Employee</span>
+                    {% endif %}
+                </div>
 
-    <a href="{% url 'edit_profile' %}">
-    Edit Profile
-</a>
+            </div>
+
+
+            <!-- Employee Information -->
+            <div class="employee-details">
+
+                <h2>Personal Information</h2>
+
+                <div class="details-grid">
+
+                    <div class="detail-item">
+                        <label>Username</label>
+                        <p>{{ employee.user.username }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>First Name</label>
+                        <p>{{ employee.user.first_name }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Last Name</label>
+                        <p>{{ employee.user.last_name }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Email Address</label>
+                        <p>{{ employee.user.email }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Department</label>
+                        <p>{{ employee.department }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Phone Number</label>
+                        <p>{{ employee.phone }}</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Profile Actions -->
+                <div class="profile-actions">
+
+                    <a href="{% url 'edit_profile' %}" class="edit-btn">
+                        Edit Profile
+                    </a>
+
+                    <a href="{% url 'logout' %}" class="logout-btn">
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            © 2026 HRMS - Employee Leave & Asset Management System
+        </footer>
+
+    </main>
+
+</div>
 
 </body>
 </html>

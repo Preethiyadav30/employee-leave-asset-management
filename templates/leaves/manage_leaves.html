@@ -1,95 +1,190 @@
+
+{% load static %}
+
 <!DOCTYPE html>
 <html>
-
 <head>
-    <title>Manage Leaves</title>
+    <title>HRMS | Manage Employee Leaves</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
 <body>
 
-    <h1>Manage Employee Leaves</h1>
+<div class="dashboard-container">
 
-    {% if leaves %}
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-        <table border="1" cellpadding="10">
+        <div class="brand">
+            <div class="brand-logo">H</div>
+            <div>
+                <h2>HRMS</h2>
+                <small>Admin Portal</small>
+            </div>
+        </div>
 
-            <tr>
-                <th>Employee</th>
-                <th>Leave Type</th>
-                <th>Start Date</th>
-                <th>End Date</th>
-                <th>Reason</th>
-                <th>Status</th>
-                <th>Applied On</th>
-                <th>Action</th>
-            </tr>
+        <p class="menu-heading">ADMIN MENU</p>
 
-            {% for leave in leaves %}
+        <nav>
+            <a href="/admin/">⚙ Django Admin</a>
+            <a href="#" class="active">📋 Manage Leaves</a>
+            <a href="{% url 'logout' %}">↪ Logout</a>
+        </nav>
 
-            <tr>
+        <div class="sidebar-footer">
+            <p>HRMS Admin</p>
+            <small>Employee Management System</small>
+        </div>
 
-                <td>
-                    {{ leave.employee.username }}
-                </td>
+    </aside>
 
-                <td>
-                    {{ leave.get_leave_type_display }}
-                </td>
 
-                <td>
-                    {{ leave.start_date }}
-                </td>
+    <!-- Main Content -->
+    <main class="main-content">
 
-                <td>
-                    {{ leave.end_date }}
-                </td>
+        <header class="topbar">
+            <div>
+                <h1>Manage Employee Leaves</h1>
+                <p>Review and manage employee leave applications.</p>
+            </div>
 
-                <td>
-                    {{ leave.reason }}
-                </td>
+            <div class="profile-label">
+                <div class="profile-icon">A</div>
+                <span>Administrator</span>
+            </div>
+        </header>
 
-                <td>
-                    {{ leave.status }}
-                </td>
 
-                <td>
-                    {{ leave.applied_on }}
-                </td>
+        <!-- Information Banner -->
+        <section class="admin-welcome">
+            <div>
+                <h2>Leave Management</h2>
+                <p>Review pending requests and update their approval status.</p>
+            </div>
+        </section>
 
-                <td>
 
-                    {% if leave.status == "Pending" %}
+        <!-- Leave Requests -->
+        <section class="admin-leave-card">
 
-                        <a href="{% url 'approve_leave' leave.id %}">
-                            Approve
-                        </a>
+            <div class="admin-card-heading">
+                <h2>Employee Leave Requests</h2>
+                <p>All submitted leave applications.</p>
+            </div>
 
-                        |
 
-                        <a href="{% url 'reject_leave' leave.id %}">
-                            Reject
-                        </a>
+            {% if leaves %}
 
-                    {% else %}
+            <div class="table-responsive">
 
-                        -
+                <table class="admin-leave-table">
 
-                    {% endif %}
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Leave Type</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Applied On</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
 
-                </td>
+                    <tbody>
 
-            </tr>
+                        {% for leave in leaves %}
 
-            {% endfor %}
+                        <tr>
 
-        </table>
+                            <td>
+                                <strong>{{ leave.employee.username }}</strong>
+                            </td>
 
-    {% else %}
+                            <td>{{ leave.get_leave_type_display }}</td>
 
-        <p>No leave requests found.</p>
+                            <td>{{ leave.start_date }}</td>
 
-    {% endif %}
+                            <td>{{ leave.end_date }}</td>
+
+                            <td>{{ leave.reason }}</td>
+
+                            <td>
+
+                                {% if leave.status == "Pending" %}
+                                    <span class="status-pending">Pending</span>
+
+                                {% elif leave.status == "Approved" %}
+                                    <span class="status-approved">Approved</span>
+
+                                {% elif leave.status == "Rejected" %}
+                                    <span class="status-rejected">Rejected</span>
+
+                                {% else %}
+                                    <span class="status-other">{{ leave.status }}</span>
+                                {% endif %}
+
+                            </td>
+
+                            <td>{{ leave.applied_on }}</td>
+
+                            <td>
+
+                                {% if leave.status == "Pending" %}
+
+                                    <div class="admin-actions">
+
+                                        <a href="{% url 'approve_leave' leave.id %}"
+                                           class="approve-btn">
+                                            Approve
+                                        </a>
+
+                                        <a href="{% url 'reject_leave' leave.id %}"
+                                           class="reject-btn">
+                                            Reject
+                                        </a>
+
+                                    </div>
+
+                                {% else %}
+
+                                    <span class="no-action">Completed</span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <div class="empty-history">
+                    <div class="empty-icon">📋</div>
+                    <h3>No Leave Requests Found</h3>
+                    <p>There are currently no employee leave applications.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            © 2026 HRMS - Employee Leave & Asset Management System
+        </footer>
+
+    </main>
+
+</div>
 
 </body>
-
 </html>

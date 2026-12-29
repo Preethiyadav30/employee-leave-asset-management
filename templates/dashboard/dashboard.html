@@ -1,28 +1,156 @@
+
+
+{% load static %}
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Employee Dashboard</title>
+    <title>HRMS | Employee Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
+
 <body>
 
-    <h1>Employee Management Dashboard</h1>
+<div class="dashboard-container">
 
-    <h2>Total Employees: {{ total_employees }}</h2>
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-    <h2>Pending Leaves: {{ pending_leaves }}</h2>
+        <div class="brand">
+            <div class="brand-logo">H</div>
+            <div>
+                <h2>HRMS</h2>
+                <small>Employee Portal</small>
+            </div>
+        </div>
 
-    <h2>Approved Leaves: {{ approved_leaves }}</h2>
+        <p class="menu-heading">MAIN MENU</p>
 
-    <h2>Rejected Leaves: {{ rejected_leaves }}</h2>
+        <nav>
+            <a href="dashboard">▦ Dashboard</a>
+            <a href="/employees/profile">👤 My Profile</a>
+            <a href="/leaves/apply/">📝 Apply Leave</a>
+            <a href="/leaves/history/">📋 Leave History</a>
+            <a href="/logout/">↪ Logout</a>
+        </nav>
 
-    <hr>
+        <div class="sidebar-footer">
+            <p>HRMS Portal</p>
+            <small>Employee Management System</small>
+        </div>
 
-    <a href="/leaves/apply/">Apply for Leave</a>
+    </aside>
 
-    <br><br>
 
-    
-    <a href="/employees/profile">View Employees</a>
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Navigation -->
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage your workplace activities in one place.</p>
+            </div>
+
+            <div class="profile-label">
+                <div class="profile-icon">E</div>
+                <span>Employee Portal</span>
+            </div>
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div>
+                <h2>Welcome to HRMS!</h2>
+                <p>
+                    Manage your employee information,
+                    leave requests and workplace activities.
+                </p>
+            </div>
+
+            <a href="/leaves/apply/" class="welcome-btn">
+                Apply for Leave →
+            </a>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="dashboard-cards">
+
+            <div class="card employees-card">
+                <div class="card-icon">👥</div>
+                <h3>Total Employees</h3>
+                <h1>{{ total_employees }}</h1>
+                <p>Employees in the system</p>
+            </div>
+
+            <div class="card pending-card">
+                <div class="card-icon">⏳</div>
+                <h3>Pending Leaves</h3>
+                <h1>{{ pending_leaves }}</h1>
+                <p>Awaiting review</p>
+            </div>
+
+            <div class="card approved-card">
+                <div class="card-icon">✓</div>
+                <h3>Approved Leaves</h3>
+                <h1>{{ approved_leaves }}</h1>
+                <p>Approved requests</p>
+            </div>
+
+            <div class="card rejected-card">
+                <div class="card-icon">✕</div>
+                <h3>Rejected Leaves</h3>
+                <h1>{{ rejected_leaves }}</h1>
+                <p>Rejected requests</p>
+            </div>
+
+        </section>
+
+
+        <!-- Bottom Information -->
+        <section class="information-grid">
+
+            <div class="info-box">
+                <h2>Quick Actions</h2>
+
+                <p>Choose an action to continue.</p>
+
+                <div class="quick-links">
+                    <a href="/leaves/apply/">📝 Apply for Leave</a>
+                    <a href="/employees/profile">👤 View My Profile</a>
+                    <a href="/leaves/history/">📋 Check Leave History</a>
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <h2>Employee Guidelines</h2>
+
+                <ul>
+                    <li>Keep your employee profile information updated.</li>
+                    <li>Submit leave requests with the correct dates.</li>
+                    <li>Provide a reason when applying for leave.</li>
+                    <li>Check your leave history for request status.</li>
+                </ul>
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            © 2026 HRMS - Employee Leave & Asset Management System
+            <br>
+            Designed for better employee management.
+        </footer>
+
+    </main>
+
+</div>
 
 </body>
 </html>
